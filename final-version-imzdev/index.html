@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema</title>
+    
+    <!-- Ícono para la pestaña del navegador -->
+    <link rel="icon" type="image/png" href="img/icon.png">
+
+    <!-- Enlaces a librerías externas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Exo:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+    <!-- Enlace a los archivos CSS y JS del proyecto -->
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Contenedor del Canvas de Partículas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Contenedor del Login -->
+    <div class="login-container" id="loginContainer">
+        <form class="login-form" id="loginForm">
+            <h2 class="form-title">Bienvenido</h2>
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Usuario" required>
+            </div>
+            <div class="input-group password-container">
+                <input type="password" id="password" placeholder="Contraseña" required>
+            </div>
+            <button type="submit" class="login-button">Ingresar</button>
+            <p id="message" class="message"></p>
+        </form>
+    </div>
+
+    <!-- Contenido principal del sistema (oculto por defecto) -->
+    <div id="mainContent" class="hidden">
+        <nav class="navbar">
+            <a href="#" class="navbar-brand">
+                <img class="logo" src="img/logg.png" alt="Logo del sistema">
+            </a>
+            <div class="navbar-actions">
+                <div class="user-profile">
+                    <i class="fa-solid fa-user-circle user-icon"></i>
+                    <span class="user-name" id="userNameDisplay"></span>
+                </div>
+                <button class="logout-button" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="card">
+                <p class="reloj" id="reloj">
+                    <span class="reloj-info" id="relojInfo"></span>
+                    <br>
+                    <span class="reloj-time" id="relojTime"></span>
+                </p>
+                <button class="boton" id="btnGenerar">Generar Ticket</button>
+            </div>
+        </div>
+
+        <!-- Vista previa del ticket -->
+        <div id="vistaPrevia" class="hidden">
+            <div id="ticket">
+                <div class="cancel-button" id="cancelBtn">
+                    <i class="fa-solid fa-times"></i>
+                </div>
+                <!-- Encabezado para impresión -->
+                <p id="print-header" class="hidden">Vale de Salida</p>
+                
+                <svg id="barcode"></svg>
+                <p id="codigo"></p>
+                <h2>VALE SALIDA</h2>
+                <p><b>ENTRADA</b></p>
+                <p>FECHA Y HORA: <span id="horaEntrada"></span></p>
+                <p><b>SALIDA</b></p>
+                <p>FECHA Y HORA: <span id="horaSalida"></span></p>
+            </div>
+            <div class="ticket-buttons">
+                <button class="boton imprimir" id="btnImprimir"><i class="fa-solid fa-print"></i> Imprimir</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Capa de desenfoque para la vista previa -->
+    <div class="blur-overlay" id="blurOverlay"></div>
+</body>
+</html>
